@@ -1,0 +1,17 @@
+reference_engine,metric,max_absolute_difference,validation_passed
+Python,control_conversion_rate,0.0,True
+Python,treatment_conversion_rate,0.0,True
+Python,absolute_lift_pp,0.0,True
+Python,relative_lift_pct,1.4210854715202004e-14,True
+Python,incremental_conversions,0.0,True
+Python,incremental_revenue,6.002665031701326e-11,True
+Python,incremental_cost,1.6370904631912708e-11,True
+Python,incremental_roas,6.661338147750939e-15,True
+DuckDB,control_conversion_rate,0.0,True
+DuckDB,treatment_conversion_rate,0.0,True
+DuckDB,absolute_lift_pp,0.0,True
+DuckDB,relative_lift_pct,0.0,True
+DuckDB,incremental_conversions,0.0,True
+DuckDB,incremental_revenue,0.0,True
+DuckDB,incremental_cost,0.0,True
+DuckDB,incremental_roas,0.0,True
