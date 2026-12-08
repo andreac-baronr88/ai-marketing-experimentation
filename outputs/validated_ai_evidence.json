@@ -1,0 +1,32 @@
+[
+  {
+    "platform": "Meta Ads",
+    "incremental_roas": 1.37,
+    "relative_lift_pct": 32.39,
+    "incremental_revenue": 9067.96,
+    "adjusted_p_value": 6.55728e-05,
+    "statistically_significant": true,
+    "srm_detected": false,
+    "recommendation": "Evaluate controlled scaling"
+  },
+  {
+    "platform": "Google Ads",
+    "incremental_roas": 1.05,
+    "relative_lift_pct": 35.14,
+    "incremental_revenue": 11396.43,
+    "adjusted_p_value": 5.9522e-06,
+    "statistically_significant": true,
+    "srm_detected": false,
+    "recommendation": "Evaluate controlled scaling"
+  },
+  {
+    "platform": "TikTok Ads",
+    "incremental_roas": 0.52,
+    "relative_lift_pct": 8.49,
+    "incremental_revenue": 1587.49,
+    "adjusted_p_value": 0.3096921312,
+    "statistically_significant": false,
+    "srm_detected": false,
+    "recommendation": "Collect additional evidence"
+  }
+]
