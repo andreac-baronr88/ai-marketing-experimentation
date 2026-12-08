@@ -1,0 +1,2 @@
+method,regions,weeks,estimated_weekly_effect,p_value,ci_lower,ci_upper,pre_trend_coefficient,pre_trend_p_value,total_incremental_revenue
+Difference-in-Differences,40,24,912.8437916666635,4.677142203115977e-110,832.5752769155589,993.1123064177681,-4.669150349693497,0.573372530963234,219082.50999999925
