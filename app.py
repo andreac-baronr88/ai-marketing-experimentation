@@ -16,6 +16,10 @@ import plotly.graph_objects as go
 import streamlit as st
 from src.marketing_copilot import generate_validated_recommendation
 from src.ai_validation import build_validated_insights
+from src.experiment_design import (
+    calculate_sample_size,
+    calculate_statistical_power
+)
 
 
 ROOT_DIR = Path(__file__).resolve().parent
@@ -123,11 +127,14 @@ page = st.sidebar.radio(
     "Analysis",
     [
         "Executive Overview",
+        "Experiment Design",
+        "Budget Simulator",
         "A/B Testing",
         "Multivariate Testing",
         "Causal Inference",
         "Propensity Score Matching",
         "AI Executive Insights"
+
     ]
 )
 
@@ -266,7 +273,7 @@ if page == "Executive Overview":
 
     st.plotly_chart(
         fig,
-        use_container_width=True,
+        width="stretch",
         config={"displayModeBar": False}
     )
 
@@ -418,6 +425,453 @@ if page == "Executive Overview":
 
 
 
+elif page == "Experiment Design":
+
+    st.header("Experiment Design & Statistical Power")
+
+    st.caption(
+        "Plan statistically valid randomized "
+        "marketing experiments before launch."
+    )
+
+    left, right = st.columns(2)
+
+    with left:
+
+        baseline = st.slider(
+            "Baseline conversion rate (%)",
+            min_value=1.0,
+            max_value=20.0,
+            value=7.0,
+            step=0.5
+        ) / 100
+
+        relative_lift = st.slider(
+            "Minimum detectable relative lift (%)",
+            min_value=5,
+            max_value=50,
+            value=20,
+            step=5
+        ) / 100
+
+    with right:
+
+        target_power = st.selectbox(
+            "Target statistical power",
+            [0.80, 0.90, 0.95],
+            format_func=lambda x: f"{x:.0%}"
+        )
+
+        alpha = st.selectbox(
+            "Significance level",
+            [0.05, 0.01],
+            format_func=lambda x: f"{x:.0%}"
+        )
+
+    treatment_rate = baseline * (
+        1 + relative_lift
+    )
+
+    required_sample = calculate_sample_size(
+        baseline_rate=baseline,
+        minimum_detectable_lift=relative_lift,
+        alpha=alpha,
+        power=target_power
+    )
+
+    st.subheader("Recommended Experiment Size")
+
+    c1, c2, c3, c4 = st.columns(4)
+
+    c1.metric(
+        "Baseline Conversion",
+        f"{baseline:.2%}"
+    )
+
+    c2.metric(
+        "Target Conversion",
+        f"{treatment_rate:.2%}"
+    )
+
+    c3.metric(
+        "Customers per Group",
+        f"{required_sample:,}"
+    )
+
+    c4.metric(
+        "Total Sample Size",
+        f"{required_sample * 2:,}"
+    )
+
+    st.subheader("Statistical Power Sensitivity")
+
+    sample_sizes = sorted(set(
+        max(1, int(required_sample * factor / 20))
+        for factor in range(1, 41)
+    ) | {required_sample})
+
+    power_values = [
+        calculate_statistical_power(
+            baseline_rate=baseline,
+            treatment_rate=treatment_rate,
+            sample_size=size,
+            alpha=alpha
+        )
+        for size in sample_sizes
+    ]
+
+    fig = go.Figure()
+
+    fig.add_trace(go.Scatter(
+        x=sample_sizes,
+        y=power_values,
+        mode="lines",
+        name="Estimated Power",
+        line=dict(
+            color="#315F91",
+            width=3
+        )
+    ))
+
+    fig.add_hline(
+        y=target_power,
+        line_dash="dash",
+        line_color="#64748B",
+        annotation_text="Target Power"
+    )
+
+    fig.add_vline(
+        x=required_sample,
+        line_dash="dot",
+        line_color="#D97706",
+        annotation_text="Required Sample"
+    )
+
+    fig.update_layout(
+        template="plotly_white",
+        height=380,
+        xaxis_title="Customers per Experimental Group",
+        yaxis_title="Statistical Power",
+        showlegend=False,
+        margin=dict(l=40, r=30, t=50, b=40)
+    )
+
+    fig.update_yaxes(
+        tickformat=".0%",
+        range=[0, 1.05]
+    )
+
+    st.plotly_chart(
+        fig,
+        width="stretch",
+        config={"displayModeBar": False}
+    )
+
+    st.subheader("Business Interpretation")
+
+    st.markdown(
+        f"""
+        To detect a relative conversion lift of
+        **{relative_lift:.0%}**, from
+        **{baseline:.2%}** to
+        **{treatment_rate:.2%}**, the experiment
+        requires approximately
+        **{required_sample:,} customers per group**.
+
+        This design targets
+        **{target_power:.0%} statistical power**
+        at a **{alpha:.0%} significance level**.
+        """
+    )
+
+    st.info(
+        "Assumptions: independent observations, "
+        "balanced treatment allocation, a binary "
+        "conversion outcome, and a two-sided test. "
+        "Adjust the design for clustering, attrition "
+        "or multiple comparisons when necessary."
+    )
+
+
+elif page == "Budget Simulator":
+
+    st.header("Marketing Budget Simulator")
+
+    st.caption(
+        "Scenario-based advertising investment "
+        "and incremental revenue analysis."
+    )
+
+    st.info(
+        "Explore alternative budget allocations "
+        "using observed experimental iROAS."
+    )
+
+    budget = st.slider(
+        "Total Advertising Budget (USD)",
+        min_value=10000,
+        max_value=500000,
+        value=100000,
+        step=5000
+    )
+
+    margin = st.slider(
+        "Contribution Margin (%)",
+        min_value=20,
+        max_value=100,
+        value=70,
+        step=5
+    ) / 100
+
+    st.subheader("Advertising Budget Allocation")
+
+    google_pct = st.slider(
+        "Google Ads (%)",
+        min_value=0,
+        max_value=100,
+        value=35
+    )
+
+    remaining = 100 - google_pct
+
+    if remaining > 0:
+
+        meta_pct = st.slider(
+            "Meta Ads (%)",
+            min_value=0,
+            max_value=remaining,
+            value=min(50, remaining)
+        )
+
+    else:
+
+        meta_pct = 0
+
+    tiktok_pct = (
+        100 - google_pct - meta_pct
+    )
+
+    st.metric(
+        "TikTok Ads Allocation",
+        f"{tiktok_pct}%"
+    )
+
+    allocations = pd.DataFrame({
+        "platform": [
+            "Google Ads",
+            "Meta Ads",
+            "TikTok Ads"
+        ],
+        "allocation_pct": [
+            google_pct,
+            meta_pct,
+            tiktok_pct
+        ]
+    })
+
+    scenario = allocations.merge(
+        ab[[
+            "platform",
+            "incremental_roas",
+            "statistically_significant",
+            "srm_detected"
+        ]],
+        on="platform",
+        how="left",
+        validate="one_to_one"
+    )
+
+    scenario["allocated_budget"] = (
+        budget
+        * scenario["allocation_pct"]
+        / 100
+    )
+
+    scenario["estimated_revenue"] = (
+        scenario["allocated_budget"]
+        * scenario["incremental_roas"]
+    )
+
+    scenario["estimated_contribution"] = (
+        scenario["estimated_revenue"] * margin
+        - scenario["allocated_budget"]
+    )
+
+    total_revenue = (
+        scenario["estimated_revenue"].sum()
+    )
+
+    total_contribution = (
+        scenario["estimated_contribution"].sum()
+    )
+
+    blended_roas = total_revenue / budget
+
+    st.subheader("Scenario Performance")
+
+    c1, c2, c3, c4 = st.columns(4)
+
+    c1.metric(
+        "Advertising Investment",
+        f"${budget:,.0f}"
+    )
+
+    c2.metric(
+        "Estimated Incremental Revenue",
+        f"${total_revenue:,.0f}"
+    )
+
+    c3.metric(
+        "Blended iROAS",
+        f"{blended_roas:.2f}x"
+    )
+
+    c4.metric(
+        "Contribution After Ad Spend",
+        f"${total_contribution:,.0f}"
+    )
+
+    st.subheader("Budget vs. Incremental Revenue")
+
+    fig = go.Figure()
+
+    fig.add_trace(go.Bar(
+        x=scenario["platform"],
+        y=scenario["allocated_budget"],
+        name="Allocated Budget",
+        marker_color="#94A3B8"
+    ))
+
+    fig.add_trace(go.Bar(
+        x=scenario["platform"],
+        y=scenario["estimated_revenue"],
+        name="Estimated Incremental Revenue",
+        marker_color="#315F91"
+    ))
+
+    fig.update_layout(
+        barmode="group",
+        template="plotly_white",
+        height=380,
+        xaxis_title=None,
+        yaxis_title="USD",
+        legend=dict(
+            orientation="h",
+            y=1.12
+        ),
+        margin=dict(
+            l=40,
+            r=30,
+            t=65,
+            b=40
+        )
+    )
+
+    fig.update_yaxes(
+        tickprefix="$",
+        tickformat=",.0f"
+    )
+
+    st.plotly_chart(
+        fig,
+        width="stretch",
+        config={"displayModeBar": False}
+    )
+
+    st.subheader("Channel-Level Scenario")
+
+    display_table = scenario.copy()
+
+    display_table = display_table.rename(
+        columns={
+            "platform": "Channel",
+            "allocation_pct": "Allocation (%)",
+            "allocated_budget": "Budget",
+            "estimated_revenue": "Estimated Revenue",
+            "estimated_contribution": "Contribution",
+            "incremental_roas": "iROAS",
+            "statistically_significant": "Significant",
+            "srm_detected": "SRM Detected"
+        }
+    )
+
+    st.dataframe(
+        display_table,
+        hide_index=True,
+        width="stretch",
+        column_config={
+            "Budget": st.column_config.NumberColumn(
+                format="$%.2f"
+            ),
+            "Estimated Revenue":
+                st.column_config.NumberColumn(
+                    format="$%.2f"
+                ),
+            "Contribution":
+                st.column_config.NumberColumn(
+                    format="$%.2f"
+                ),
+            "iROAS": st.column_config.NumberColumn(
+                format="%.2f"
+            )
+        }
+    )
+
+    st.subheader("Decision Support")
+
+    break_even_roas = 1 / margin
+
+    st.write(
+        f"At the selected contribution margin, "
+        f"the break-even iROAS is "
+        f"**{break_even_roas:.2f}x**."
+    )
+
+    uncertain = scenario.loc[
+        (
+            ~scenario["statistically_significant"]
+            | scenario["srm_detected"]
+        )
+        & (scenario["allocated_budget"] > 0),
+        "platform"
+    ].tolist()
+
+    if uncertain:
+
+        st.warning(
+            "Additional evidence is required for: "
+            + ", ".join(uncertain)
+        )
+
+    if total_contribution < 0:
+
+        st.warning(
+            "The selected allocation produces a "
+            "negative estimated contribution "
+            "after advertising spend."
+        )
+
+    else:
+
+        st.success(
+            "The selected assumptions produce "
+            "a non-negative estimated contribution "
+            "after advertising spend."
+        )
+
+    st.info(
+        "Methodological limitations: this scenario "
+        "assumes constant incremental ROAS. "
+        "It does not model advertising saturation, "
+        "diminishing returns, channel interactions, "
+        "or uncertainty in incremental revenue. "
+        "Conversion significance does not establish "
+        "revenue significance. "
+        "Results use synthetic data and require "
+        "human review."
+    )
+
+
 elif page == "A/B Testing":
 
     st.header("Randomized Marketing Experiments")
@@ -483,12 +937,12 @@ elif page == "A/B Testing":
 
     st.plotly_chart(
         fig,
-        use_container_width=True
+        width="stretch"
     )
 
     st.dataframe(
         ab.round(4),
-        use_container_width=True
+        width="stretch"
     )
 
     st.caption(
@@ -515,14 +969,14 @@ elif page == "Multivariate Testing":
 
     st.plotly_chart(
         fig,
-        use_container_width=True
+        width="stretch"
     )
 
     st.subheader("Main and Interaction Effects")
 
     st.dataframe(
         effects.round(4),
-        use_container_width=True
+        width="stretch"
     )
 
     st.caption(
@@ -554,9 +1008,163 @@ elif page == "Causal Inference":
         f"{result['pre_trend_p_value']:.4f}"
     )
 
+    st.subheader("Campaign Incrementality Analysis")
+
+    regional_data = pd.read_csv(
+        ROOT_DIR / "data" / "regional_marketing_panel.csv"
+    )
+
+    intervention_week = int(
+        regional_data.loc[
+            regional_data["post"] == 1,
+            "week"
+        ].min()
+    )
+
+    weekly = regional_data.groupby(
+        ["week", "treated"]
+    )["revenue"].mean().unstack()
+
+    weekly = weekly.rename(
+        columns={
+            0: "Control",
+            1: "Treatment"
+        }
+    ).reset_index()
+
+    pre_period = weekly[
+        weekly["week"] < intervention_week
+    ]
+
+    baseline_gap = (
+        pre_period["Treatment"].mean()
+        - pre_period["Control"].mean()
+    )
+
+    weekly["Counterfactual"] = (
+        weekly["Control"] + baseline_gap
+    )
+
+    post_period = weekly[
+        weekly["week"] >= intervention_week
+    ]
+
+    fig = go.Figure()
+
+    fig.add_trace(go.Scatter(
+        x=weekly["week"],
+        y=weekly["Control"],
+        name="Control Group",
+        mode="lines+markers",
+        line=dict(
+            color="#94A3B8",
+            width=3
+        )
+    ))
+
+    fig.add_trace(go.Scatter(
+        x=weekly["week"],
+        y=weekly["Treatment"],
+        name="Treatment Group",
+        mode="lines+markers",
+        line=dict(
+            color="#315F91",
+            width=3
+        )
+    ))
+
+    fig.add_trace(go.Scatter(
+        x=post_period["week"],
+        y=post_period["Counterfactual"],
+        name="Estimated Counterfactual",
+        mode="lines",
+        line=dict(
+            color="#D97706",
+            width=2,
+            dash="dash"
+        )
+    ))
+
+    fig.add_vline(
+        x=intervention_week,
+        line_dash="dot",
+        line_color="#64748B",
+        annotation_text="Campaign Launch"
+    )
+
+    fig.update_layout(
+        template="plotly_white",
+        height=430,
+        paper_bgcolor="#FFFFFF",
+        plot_bgcolor="#FFFFFF",
+        font=dict(
+            family="Arial",
+            size=13,
+            color="#14243E"
+        ),
+        xaxis_title="Experiment Week",
+        yaxis_title="Average Weekly Revenue per Region",
+        legend=dict(
+            orientation="h",
+            y=1.15,
+            x=0
+        ),
+        margin=dict(
+            l=40,
+            r=30,
+            t=70,
+            b=40
+        ),
+        hovermode="x unified"
+    )
+
+    fig.update_yaxes(
+        tickprefix="$",
+        tickformat=",.0f",
+        gridcolor="#E2E8F0"
+    )
+
+    st.plotly_chart(
+        fig,
+        width="stretch",
+        config={"displayModeBar": False}
+    )
+
+    st.caption(
+        "The counterfactual is estimated using the "
+        "control group's observed revenue and the "
+        "average pre-intervention difference between "
+        "treatment and control groups."
+    )
+
+    st.subheader("Business Interpretation")
+
+    st.markdown(
+        f"""
+        The estimated campaign effect is
+        **${result['estimated_weekly_effect']:,.2f}
+        per treated region per week**.
+
+        Across the post-intervention period,
+        the estimated incremental revenue is
+        **${result['total_incremental_revenue']:,.2f}**.
+
+        The causal interpretation depends on parallel
+        trends, no anticipation, and the absence of
+        differential concurrent interventions.
+        """
+    )
+
+    st.warning(
+        "Results are based on synthetic data. "
+        "The counterfactual is an estimate, "
+        "not an observed outcome."
+    )
+
+
     st.dataframe(
         did.round(4),
-        use_container_width=True
+        width="stretch"
     )
 
     st.info(
@@ -619,12 +1227,12 @@ elif page == "Propensity Score Matching":
 
     st.plotly_chart(
         fig,
-        use_container_width=True
+        width="stretch"
     )
 
     st.dataframe(
         balance.round(4),
-        use_container_width=True
+        width="stretch"
     )
 
     st.warning(
