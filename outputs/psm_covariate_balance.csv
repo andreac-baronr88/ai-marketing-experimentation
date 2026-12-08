@@ -1,0 +1,5 @@
+feature,smd_before_matching,smd_after_matching,balanced_after_matching
+purchase_frequency,0.30690260441260986,-0.013065277047564623,True
+historical_spend,0.3890253341273625,0.0029325116459291652,True
+engagement_score,0.277946158519898,0.003197022900580275,True
+customer_tenure,0.1450847485069135,0.013931952286314246,True

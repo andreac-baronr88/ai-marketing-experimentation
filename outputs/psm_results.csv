@@ -1,0 +1,2 @@
+method,total_customers,matched_pairs,unique_matched_controls,true_simulated_effect,naive_effect,estimated_matched_att,absolute_estimation_error
+Propensity Score Matching,15000,7747,3774,12.0,18.991429419869846,11.635457484984462,0.3645425150155379
