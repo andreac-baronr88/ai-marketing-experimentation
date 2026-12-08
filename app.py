@@ -29,6 +29,68 @@ st.set_page_config(
 )
 
 
+# Dashboard visual styling
+st.markdown(
+    """
+    <style>
+
+    .stApp {
+        background-color: #F5F7FB;
+    }
+
+    .block-container {
+        padding-top: 2.5rem;
+        padding-bottom: 2rem;
+        max-width: 1600px;
+    }
+
+    [data-testid="stMetric"] {
+        background-color: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 14px;
+        padding: 22px;
+        box-shadow: 0 3px 10px rgba(20, 36, 62, 0.05);
+    }
+
+    [data-testid="stMetricValue"] {
+        color: #14243E;
+        font-weight: 700;
+        font-size: 32px;
+    }
+
+    [data-testid="stMetricLabel"] {
+        color: #64748B;
+        font-size: 14px;
+    }
+
+    [data-testid="stSidebar"] {
+        background-color: #F1F5F9;
+        border-right: 1px solid #E2E8F0;
+    }
+
+    h1, h2, h3 {
+        color: #14243E;
+    }
+
+    [data-testid="stPlotlyChart"] {
+        background-color: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 14px;
+        padding: 15px;
+    }
+
+    .stButton > button {
+        border-radius: 8px;
+        font-weight: 600;
+        padding: 10px 20px;
+    }
+
+    </style>
+    """,
+    unsafe_allow_html=True
+)
+
+
 @st.cache_data
 def load_results(filename):
     return pd.read_csv(OUTPUT_DIR / filename)
@@ -135,45 +197,225 @@ if page == "Executive Overview":
 
     st.subheader("Advertising Incremental ROAS")
 
-    fig = px.bar(
-        ab,
-        x="platform",
-        y="incremental_roas",
-        color="platform",
-        text_auto=".2f",
-        template="plotly_white"
+
+
+    chart_data = ab.sort_values(
+        "incremental_roas",
+        ascending=True
     )
 
-    fig.add_hline(
-        y=1,
+    fig = go.Figure()
+
+    fig.add_trace(go.Bar(
+        x=chart_data["incremental_roas"],
+        y=chart_data["platform"],
+        orientation="h",
+        marker_color=[
+            "#94A3B8" if value < 1 else "#315F91"
+            for value in chart_data["incremental_roas"]
+        ],
+        text=[
+            f"{value:.2f}x"
+            for value in chart_data["incremental_roas"]
+        ],
+        textposition="outside",
+        cliponaxis=False,
+        hovertemplate=(
+            "<b>%{y}</b><br>"
+            "Incremental ROAS: %{x:.2f}x"
+            "<extra></extra>"
+        )
+    ))
+
+    fig.add_vline(
+        x=1,
         line_dash="dash",
-        annotation_text="Revenue equals ad spend"
+        line_color="#64748B",
+        annotation_text="Revenue equals ad spend",
+        annotation_position="top left"
+    )
+
+    fig.update_layout(
+        template="plotly_white",
+        height=340,
+        margin=dict(l=30, r=40, t=45, b=40),
+        paper_bgcolor="#FFFFFF",
+        plot_bgcolor="#FFFFFF",
+        font=dict(
+            family="Arial",
+            size=13,
+            color="#14243E"
+        ),
+        xaxis_title="Incremental return on ad spend",
+        yaxis_title=None,
+        showlegend=False,
+        bargap=0.45
+    )
+
+    fig.update_xaxes(
+        range=[
+            0,
+            max(
+                1.15,
+                chart_data["incremental_roas"].max() * 1.25
+            )
+        ],
+        gridcolor="#E2E8F0",
+        ticksuffix="x"
     )
 
     st.plotly_chart(
         fig,
-        use_container_width=True
+        use_container_width=True,
+        config={"displayModeBar": False}
     )
 
     st.subheader("Statistical Evidence")
 
-    st.dataframe(
-        ab[[
-            "platform",
-            "relative_lift_pct",
-            "adjusted_p_value",
-            "statistically_significant",
-            "incremental_revenue",
-            "incremental_roas"
-        ]].round(4),
-        use_container_width=True
+
+    evidence_table = ab[[
+        "platform",
+        "relative_lift_pct",
+        "adjusted_p_value",
+        "statistically_significant",
+        "incremental_revenue",
+        "incremental_roas"
+    ]].copy()
+
+    evidence_table = evidence_table.sort_values(
+        "incremental_roas",
+        ascending=False
     )
+
+    evidence_table["relative_lift_pct"] = (
+        evidence_table["relative_lift_pct"]
+        .map(lambda x: f"{x:.2f}%")
+    )
+
+    evidence_table["adjusted_p_value"] = (
+        evidence_table["adjusted_p_value"]
+        .map(lambda x: f"{x:.4g}")
+    )
+
+    evidence_table["statistically_significant"] = (
+        evidence_table["statistically_significant"]
+        .map({
+            True: "Significant",
+            False: "Inconclusive"
+        })
+    )
+
+    evidence_table["incremental_revenue"] = (
+        evidence_table["incremental_revenue"]
+        .map(lambda x: f"${x:,.2f}")
+    )
+
+    evidence_table["incremental_roas"] = (
+        evidence_table["incremental_roas"]
+        .map(lambda x: f"{x:.2f}x")
+    )
+
+    evidence_table = evidence_table.rename(
+        columns={
+            "platform": "Advertising Channel",
+            "relative_lift_pct": "Conversion Lift",
+            "adjusted_p_value": "Adjusted P-value",
+            "statistically_significant": "Statistical Evidence",
+            "incremental_revenue": "Incremental Revenue",
+            "incremental_roas": "iROAS"
+        }
+    )
+
+    st.dataframe(
+        evidence_table,
+        hide_index=True,
+        width="stretch"
+    )
+
+    st.caption(
+        "Statistical significance is based on "
+        "Holm-adjusted p-values at alpha = 0.05."
+    )
+
 
     st.info(
         "Incremental ROAS is not net profitability. "
         "Budget decisions require additional evidence "
         "about margins and uncertainty."
     )
+
+    st.subheader("Executive Business Recommendations")
+
+    recommendations = build_validated_insights()
+
+    for row in recommendations:
+
+        with st.container(border=True):
+
+            left, right = st.columns([3, 1])
+
+            with left:
+
+                st.markdown(f"### {row['platform']}")
+
+                st.markdown(
+                    f"**Recommended action:** "
+                    f"{row['recommendation']}"
+                )
+
+                if row["srm_detected"]:
+
+                    st.warning(
+                        "Investigate experimental data "
+                        "quality before making decisions."
+                    )
+
+                elif not row["statistically_significant"]:
+
+                    st.write(
+                        "The observed conversion lift is "
+                        "statistically inconclusive. "
+                        "Collect additional evidence "
+                        "before changing investment."
+                    )
+
+                elif row["incremental_roas"] >= 1:
+
+                    st.write(
+                        "The experiment supports a "
+                        "positive conversion effect. "
+                        "Evaluate controlled scaling "
+                        "after validating contribution "
+                        "margins and revenue uncertainty."
+                    )
+
+                else:
+
+                    st.write(
+                        "Review campaign efficiency "
+                        "and test alternative targeting "
+                        "or creative strategies."
+                    )
+
+            with right:
+
+                st.metric(
+                    "Incremental ROAS",
+                    f"{row['incremental_roas']:.2f}x"
+                )
+
+                st.caption(
+                    f"Conversion lift: "
+                    f"{row['relative_lift_pct']:.2f}%"
+                )
+
+    st.caption(
+        "Recommendations are based on deterministic "
+        "statistical rules applied to synthetic data. "
+        "They are not final investment decisions."
+    )
+
+
 
 
 elif page == "A/B Testing":
