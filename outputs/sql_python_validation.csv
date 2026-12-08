@@ -1,0 +1,9 @@
+metric,max_absolute_difference,validation_passed
+control_conversion_rate,0.0,True
+treatment_conversion_rate,0.0,True
+absolute_lift_pp,0.0,True
+relative_lift_pct,1.4210854715202004e-14,True
+incremental_conversions,0.0,True
+incremental_revenue,6.002665031701326e-11,True
+incremental_cost,1.6370904631912708e-11,True
+incremental_roas,6.661338147750939e-15,True

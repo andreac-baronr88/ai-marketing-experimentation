@@ -1,0 +1,2 @@
+total_rows,unique_customers,missing_customer_ids,invalid_treatment,invalid_conversion,invalid_financial_values,invalid_platform
+30000,30000,0,0,0,0,0
