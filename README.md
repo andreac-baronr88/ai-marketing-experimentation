@@ -1,40 +1,349 @@
+# AI Marketing Intelligence
 
-# AI-Powered Marketing Experimentation & Causal Inference
+### Marketing Experimentation | Causal Inference | Applied AI
 
-## Project Overview
-An independent data science portfolio project combining marketing experimentation, causal inference, statistical modeling, and Generative AI to support data-driven marketing investment decisions.
+**Independent Data Science Portfolio Project**  
+Developed by Andrea Camila Baron Ruiz
+
+![Python](https://img.shields.io/badge/Python-Data%20Science-3776AB)
+![SQL](https://img.shields.io/badge/SQL-Analytics-315F91)
+![Spark](https://img.shields.io/badge/Apache%20Spark-PySpark-E25A1C)
+![DuckDB](https://img.shields.io/badge/DuckDB-Analytics-FFF000)
+![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B)
+![AI](https://img.shields.io/badge/Generative%20AI-Ollama-14243E)
+![Tests](https://img.shields.io/badge/Tests-32%20passed-success)
+![Validation](https://img.shields.io/badge/Cross--Engine-24%20checks-success)
+
+## Executive Summary
+
+An end-to-end marketing data science portfolio project
+designed to evaluate advertising effectiveness, measure
+incrementality, support experimental design, and translate
+statistical evidence into actionable business recommendations.
+
+The project combines randomized experiments,
+quasi-experimental causal inference, advanced SQL,
+Apache Spark, interactive decision-support tools,
+and locally executed generative AI.
+
+All datasets are synthetic. No confidential employer,
+customer, or client information is included.
 
 ## Business Objectives
-- Measure incremental revenue and marketing effectiveness.
-- Evaluate acquisition, conversion, and retention.
-- Design statistically valid marketing experiments.
-- Optimize marketing ROI and advertising spend.
-- Generate AI-assisted business recommendations.
 
-## Technical Roadmap
-- A/B Testing and Multivariate Testing
-- Statistical Inference and Hypothesis Testing
-- Statistical Power and Sample Size Calculation
-- Confidence Intervals and Effect Size
-- Causal Inference and Difference-in-Differences
-- Marketing Incrementality and Attribution
-- CAC, LTV, ROAS and ROI Analysis
-- LLM-Powered Marketing Analytics Agent
-- Interactive Streamlit Dashboard
-- Databricks and PySpark Integration
+- Measure incremental marketing impact across advertising channels.
+- Distinguish statistically supported effects from noise.
+- Design experiments with appropriate statistical power.
+- Evaluate conversion lift and incremental revenue.
+- Estimate causal effects when randomization is unavailable.
+- Simulate marketing budget allocation scenarios.
+- Translate analytical findings into executive recommendations.
+- Reduce unsupported AI recommendations through validation rules.
+
+## Key Results
+
+| Metric | Result |
+|---|---:|
+| A/B experiment population | 30,000 customers |
+| Factorial experiment population | 40,000 customers |
+| Observational experiment population | 15,000 customers |
+| Regional causal analysis | 40 regions |
+| Automated tests passed | 32/32 |
+| Cross-engine validation checks | 24/24 |
+| Highest observed incremental ROAS | 1.37x |
+| Combined factorial conversion lift | 61.67% |
+| Estimated DiD incremental revenue | $219,082.51 |
+
+Results are from independent synthetic experiments
+and should not be interpreted as commercial outcomes.
+
+## Advertising Experiment Results
+
+| Platform | Relative Conversion Lift | Incremental Revenue | iROAS | Evidence |
+|---|---:|---:|---:|---|
+| Meta Ads | 32.39% | $9,067.96 | 1.37x | Significant |
+| Google Ads | 35.14% | $11,396.43 | 1.05x | Significant |
+| TikTok Ads | 8.49% | $1,587.49 | 0.52x | Inconclusive |
+
+Statistical significance refers to conversion effects
+using Holm-adjusted p-values.
+
+Incremental ROAS is not a measure of net profitability.
+
+## Statistical Methodologies
+
+### Experimental Design
+
+- Statistical power analysis
+- Minimum detectable effect
+- Sample size estimation
+- Power sensitivity analysis
+- Balanced experimental allocation
+
+### Randomized Experiments
+
+- A/B testing
+- Two-proportion hypothesis testing
+- Confidence intervals
+- Holm multiple-testing correction
+- Sample ratio mismatch diagnostics
+- Incremental revenue and incremental ROAS
+
+### Multivariate Experimentation
+
+- 2x2 factorial experimental design
+- Advertising creative and landing page evaluation
+- Interaction effect estimation
+- Linear probability models
+- HC3 heteroskedasticity-robust standard errors
+
+### Causal Inference
+
+- Difference-in-Differences
+- Region and time fixed effects
+- Clustered standard errors
+- Parallel trends diagnostics
+- Counterfactual estimation
+- Propensity score matching
+- Covariate balance diagnostics
+
+## Marketing Decision Support
+
+The interactive Streamlit application includes:
+
+1. Executive Overview
+2. Experiment Design and Statistical Power
+3. Marketing Budget Simulator
+4. A/B Testing
+5. Multivariate Testing
+6. Causal Inference
+7. Propensity Score Matching
+8. AI Executive Insights
+
+The budget simulator evaluates alternative investment
+scenarios using observed experimental iROAS and
+user-defined contribution margins.
+
+It is a scenario analysis tool, not a validated
+marketing forecasting or budget optimization model.
+
+## Generative AI and Responsible AI
+
+The local AI Marketing Copilot uses Ollama and Qwen2.5
+to produce a structured recommendation for a defined
+marketing decision.
+
+The architecture separates numerical calculations
+from language model outputs.
+
+- Statistical metrics are calculated in Python.
+- The LLM receives structured analytical evidence.
+- AI selections are checked against deterministic rules.
+- Invalid selections trigger a statistical fallback.
+- Numerical metrics are not generated by the LLM.
+- Recommendations require human review.
+- No paid API is required for the local implementation.
+
+An optional OpenAI API integration is also included
+but is not required for running the project.
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[Synthetic Marketing Data] --> B[Python Statistical Models]
+    A --> C[DuckDB SQL Analytics]
+    A --> D[PySpark and Spark SQL]
+    B --> E[Cross-Engine Validation]
+    C --> E
+    D --> E
+    B --> F[Structured Statistical Evidence]
+    F --> G[Ollama and Qwen]
+    G --> H[AI Validation and Guardrails]
+    F --> H
+    H --> I[Validated Recommendation or Fallback]
+    I --> J[Streamlit Decision Support Dashboard]
+    B --> J
+    E --> K[Validation Reports]
+```
 
 ## Technology Stack
-Python, SQL, Pandas, NumPy, SciPy, Statsmodels, Scikit-learn, Streamlit, Generative AI, Databricks.
 
-## Data Privacy
-This project uses synthetic marketing data. No confidential employer or client information is included.
+| Area | Technologies |
+|---|---|
+| Programming | Python, SQL |
+| Data Analysis | Pandas, NumPy |
+| Statistical Inference | SciPy, Statsmodels |
+| Machine Learning | Scikit-learn |
+| Analytical Databases | DuckDB |
+| Data Processing | Apache Spark, PySpark |
+| Generative AI | Ollama, Qwen2.5 |
+| Visualization | Streamlit, Plotly |
+| Testing | Pytest, unittest.mock |
+| Version Control | Git, GitHub |
 
-## Project Status
-Under active development. The technical roadmap describes planned capabilities.
+## Project Structure
+
+```text
+ai-marketing-experimentation/
+├── .streamlit/
+│   └── config.toml
+├── data/
+├── outputs/
+├── sql/
+│   └── marketing_performance.sql
+├── src/
+│   ├── generate_marketing_data.py
+│   ├── experiment_design.py
+│   ├── ab_testing.py
+│   ├── multivariate_testing.py
+│   ├── causal_inference.py
+│   ├── propensity_score_matching.py
+│   ├── ai_marketing_agent.py
+│   ├── local_ai_agent.py
+│   ├── ai_validation.py
+│   ├── marketing_copilot.py
+│   ├── sql_analytics.py
+│   └── spark_analytics.py
+├── tests/
+├── app.py
+├── requirements.txt
+├── requirements-spark.txt
+└── README.md
+```
+
+## Getting Started
+
+### Clone the repository
+
+```bash
+git clone https://github.com/andreac-baronr88/ai-marketing-experimentation.git
+cd ai-marketing-experimentation
+```
+
+### Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### Reproduce the analytical results
+
+```bash
+python src/generate_marketing_data.py
+python src/experiment_design.py
+python src/ab_testing.py
+python src/multivariate_testing.py
+python src/causal_inference.py
+python src/propensity_score_matching.py
+python src/sql_analytics.py
+```
+
+### Prepare structured AI evidence
+
+Run the following without an OpenAI API key
+to prepare evidence without making paid API requests.
+
+```bash
+env -u OPENAI_API_KEY python src/ai_marketing_agent.py
+python src/ai_validation.py
+```
+
+### Run the dashboard
+
+```bash
+python -m streamlit run app.py --server.port 8501
+```
+
+### Optional: Enable local generative AI
+
+Install Ollama separately and start its local server:
+
+```bash
+ollama serve
+```
+
+In a separate terminal:
+
+```bash
+ollama pull qwen2.5:0.5b
+python -m src.marketing_copilot
+```
+
+The dashboard supports deterministic fallback
+when the local LLM is unavailable.
+
+### Optional: Execute Spark analytics
+
+Java 21 was used for the tested local environment.
+
+```bash
+python -m pip install -r requirements-spark.txt
+python src/spark_analytics.py
+```
+
+Spark was executed locally in GitHub Codespaces.
+Execution on a managed Databricks environment has
+not yet been validated.
+
+## Testing and Data Quality
+
+```bash
+python -m pip install pytest
+python -m pytest tests/ -v
+```
+
+### Confirmed Test Results
+
+| Test Module | Passed |
+|---|---:|
+| Experiment Design | 10/10 |
+| A/B Testing | 9/9 |
+| AI Validation | 8/8 |
+| Marketing Copilot | 5/5 |
+| Total | 32/32 |
+
+Cross-engine numerical consistency was evaluated
+between Python, DuckDB, and Apache Spark.
+
+| Comparison | Passed |
+|---|---:|
+| DuckDB vs Python | 8/8 |
+| Spark vs Python | 8/8 |
+| Spark vs DuckDB | 8/8 |
+| Total | 24/24 |
+
+The tests cover selected statistical calculations,
+input validation, AI recommendation rules,
+and mocked LLM fallback behavior.
+
+They do not establish comprehensive application
+coverage or general LLM reliability.
+
+## Methodological Limitations
+
+- All data is synthetic.
+- Conversion significance does not imply revenue significance.
+- Incremental revenue and iROAS estimates require
+  additional uncertainty analysis.
+- Difference-in-Differences relies on identification assumptions.
+- A non-significant pre-trend test does not establish
+  parallel trends.
+- Propensity score matching cannot eliminate
+  unobserved confounding.
+- Budget simulations assume constant incremental ROAS.
+- The local LLM is small and has limited reasoning capabilities.
+- Managed Databricks execution remains untested.
 
 ## Author
-Andrea Camila Barón Ruiz
 
-Senior Data & Analytics Professional
+**Andrea Camila Baron Ruiz**
 
-[LinkedIn](https://www.linkedin.com/in/andreacbaronr)
+Marketing Data Science | Digital Analytics |
+Experimentation | Causal Inference | Applied AI
+
+Independent technical portfolio project.
+
+## License
+
+MIT License.
