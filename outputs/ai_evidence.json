@@ -1,0 +1,199 @@
+{
+  "ab_testing": [
+    {
+      "platform": "Google Ads",
+      "control_customers": 5900,
+      "treatment_customers": 6032,
+      "control_conversion_rate": 0.0666101695,
+      "treatment_conversion_rate": 0.0900198939,
+      "absolute_lift_pp": 2.3409724408,
+      "relative_lift_pct": 35.1443699759,
+      "z_statistic": 4.7550414341,
+      "p_value": 1.9841e-06,
+      "ci_lower_pp": 1.378139784,
+      "ci_upper_pp": 3.3056706877,
+      "srm_p_value": 0.2268863878,
+      "incremental_conversions": 141.2074576271,
+      "incremental_revenue": 11396.4328949153,
+      "incremental_cost": 10843.25,
+      "incremental_roas": 1.0510163369,
+      "adjusted_p_value": 5.9522e-06,
+      "statistically_significant": true,
+      "srm_detected": false
+    },
+    {
+      "platform": "Meta Ads",
+      "control_customers": 5264,
+      "treatment_customers": 5275,
+      "control_conversion_rate": 0.0668693009,
+      "treatment_conversion_rate": 0.0885308057,
+      "absolute_lift_pp": 2.1661504775,
+      "relative_lift_pct": 32.3937957777,
+      "z_statistic": 4.1531958749,
+      "p_value": 3.27864e-05,
+      "ci_lower_pp": 1.1449969883,
+      "ci_upper_pp": 3.1904983335,
+      "srm_p_value": 0.9146698231,
+      "incremental_conversions": 114.26443769,
+      "incremental_revenue": 9067.9605927052,
+      "incremental_cost": 6604.02,
+      "incremental_roas": 1.3730970822,
+      "adjusted_p_value": 6.55728e-05,
+      "statistically_significant": true,
+      "srm_detected": false
+    },
+    {
+      "platform": "TikTok Ads",
+      "control_customers": 3741,
+      "treatment_customers": 3788,
+      "control_conversion_rate": 0.0732424485,
+      "treatment_conversion_rate": 0.0794614572,
+      "absolute_lift_pp": 0.621900869,
+      "relative_lift_pct": 8.4909896022,
+      "z_statistic": 1.0158682475,
+      "p_value": 0.3096921312,
+      "ci_lower_pp": -0.5799804986,
+      "ci_upper_pp": 1.8240165386,
+      "srm_p_value": 0.5880506499,
+      "incremental_conversions": 23.5576049185,
+      "incremental_revenue": 1587.4889200748,
+      "incremental_cost": 3027.56,
+      "incremental_roas": 0.5243459816,
+      "adjusted_p_value": 0.3096921312,
+      "statistically_significant": false,
+      "srm_detected": false
+    }
+  ],
+  "multivariate_groups": [
+    {
+      "experiment_group": "A - Control",
+      "customers": 10000,
+      "conversions": 707,
+      "conversion_rate": 0.0707,
+      "total_revenue": 51635.77,
+      "absolute_lift_pp": 0.0,
+      "relative_lift_pct": 0.0
+    },
+    {
+      "experiment_group": "B - Landing Page",
+      "customers": 10000,
+      "conversions": 881,
+      "conversion_rate": 0.0881,
+      "total_revenue": 65458.23,
+      "absolute_lift_pp": 1.74,
+      "relative_lift_pct": 24.6110325318
+    },
+    {
+      "experiment_group": "C - Ad Creative",
+      "customers": 10000,
+      "conversions": 847,
+      "conversion_rate": 0.0847,
+      "total_revenue": 64105.83,
+      "absolute_lift_pp": 1.4,
+      "relative_lift_pct": 19.801980198
+    },
+    {
+      "experiment_group": "D - Combined",
+      "customers": 10000,
+      "conversions": 1143,
+      "conversion_rate": 0.1143,
+      "total_revenue": 83166.26,
+      "absolute_lift_pp": 4.36,
+      "relative_lift_pct": 61.6690240453
+    }
+  ],
+  "multivariate_effects": [
+    {
+      "Unnamed: 0": "Intercept",
+      "coefficient": 0.0707,
+      "effect_pp": 7.07,
+      "standard_error": 0.0025634869,
+      "p_value": 1.953771791e-167,
+      "ci_lower_pp": 6.5675657947,
+      "ci_upper_pp": 7.5724342053,
+      "statistically_significant": true
+    },
+    {
+      "Unnamed: 0": "creative",
+      "coefficient": 0.014,
+      "effect_pp": 1.4,
+      "standard_error": 0.0037849184,
+      "p_value": 0.0002165437,
+      "ci_lower_pp": 0.6581696334,
+      "ci_upper_pp": 2.1418303666,
+      "statistically_significant": true
+    },
+    {
+      "Unnamed: 0": "landing_page",
+      "coefficient": 0.0174,
+      "effect_pp": 1.74,
+      "standard_error": 0.0038218989,
+      "p_value": 5.2959e-06,
+      "ci_lower_pp": 0.9909215795,
+      "ci_upper_pp": 2.4890784205,
+      "statistically_significant": true
+    },
+    {
+      "Unnamed: 0": "creative:landing_page",
+      "coefficient": 0.0122,
+      "effect_pp": 1.22,
+      "standard_error": 0.0056997043,
+      "p_value": 0.0323174549,
+      "ci_lower_pp": 0.1028784868,
+      "ci_upper_pp": 2.3371215132,
+      "statistically_significant": true
+    }
+  ],
+  "difference_in_differences": [
+    {
+      "method": "Difference-in-Differences",
+      "regions": 40,
+      "weeks": 24,
+      "estimated_weekly_effect": 912.8437916667,
+      "p_value": 4.677142203e-110,
+      "ci_lower": 832.5752769156,
+      "ci_upper": 993.1123064178,
+      "pre_trend_coefficient": -4.6691503497,
+      "pre_trend_p_value": 0.573372531,
+      "total_incremental_revenue": 219082.5099999993
+    }
+  ],
+  "propensity_score_matching": [
+    {
+      "method": "Propensity Score Matching",
+      "total_customers": 15000,
+      "matched_pairs": 7747,
+      "unique_matched_controls": 3774,
+      "true_simulated_effect": 12.0,
+      "naive_effect": 18.9914294199,
+      "estimated_matched_att": 11.635457485,
+      "absolute_estimation_error": 0.364542515
+    }
+  ],
+  "covariate_balance": [
+    {
+      "feature": "purchase_frequency",
+      "smd_before_matching": 0.3069026044,
+      "smd_after_matching": -0.013065277,
+      "balanced_after_matching": true
+    },
+    {
+      "feature": "historical_spend",
+      "smd_before_matching": 0.3890253341,
+      "smd_after_matching": 0.0029325116,
+      "balanced_after_matching": true
+    },
+    {
+      "feature": "engagement_score",
+      "smd_before_matching": 0.2779461585,
+      "smd_after_matching": 0.0031970229,
+      "balanced_after_matching": true
+    },
+    {
+      "feature": "customer_tenure",
+      "smd_before_matching": 0.1450847485,
+      "smd_after_matching": 0.0139319523,
+      "balanced_after_matching": true
+    }
+  ]
+}
