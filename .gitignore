@@ -222,3 +222,4 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 outputs/local_ai_report.md
+outputs/test_results.xml
