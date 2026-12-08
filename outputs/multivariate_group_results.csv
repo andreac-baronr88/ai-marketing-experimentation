@@ -1,0 +1,5 @@
+experiment_group,customers,conversions,conversion_rate,total_revenue,absolute_lift_pp,relative_lift_pct
+A - Control,10000,707,0.0707,51635.77,0.0,0.0
+B - Landing Page,10000,881,0.0881,65458.23,1.7399999999999998,24.611032531824616
+C - Ad Creative,10000,847,0.0847,64105.83,1.4,19.8019801980198
+D - Combined,10000,1143,0.1143,83166.26,4.36,61.669024045261665
